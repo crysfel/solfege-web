@@ -54,6 +54,7 @@
       var(--grape);
     color: #fff;
     overflow-x: clip;
+    padding-bottom: 80px;
   }
 
   /* ---------- Nav ---------- */
@@ -98,11 +99,12 @@
     padding: 12px;
     box-shadow: 0 30px 60px -20px rgba(10, 4, 40, .7), inset 0 0 0 2px #3a3358;
   }
-  .device img { border-radius: 34px; width: 100%; height: auto; }
+  .device img, .device video { display: block; border-radius: 34px; width: 100%; height: auto; }
   .device.portrait { border-radius: 40px; padding: 10px; max-width: 300px; margin: 0 auto; }
   .device.portrait img { border-radius: 31px; }
 
-  .hero-shot { max-width: 920px; margin: 56px auto -120px; position: relative; z-index: 2; }
+  .hero-shot { max-width: 920px; margin: 56px auto 0; position: relative; z-index: 2; }
+  .hero-shot video { aspect-ratio: 1400 / 646; background: #0E0A1F; }
 
   /* Boomwhacker tubes strip */
   .tubes { display: flex; justify-content: center; align-items: flex-end; gap: 10px; padding: 0 16px; margin: 0 auto; height: 120px; }
@@ -116,7 +118,6 @@
 
   /* ---------- Sections ---------- */
   section { padding: 96px 0; }
-  .after-hero { padding-top: 200px; }
   .eyebrow { font-family: var(--display); font-weight: 700; font-size: 16px; color: var(--grape-glow); text-transform: uppercase; letter-spacing: .08em; margin: 0 0 12px; }
   .section-title { font-weight: 900; font-size: clamp(32px, 4.5vw, 48px); max-width: 20ch; }
   .center { text-align: center; }
@@ -204,10 +205,10 @@
   @media (max-width: 600px) {
     body { font-size: 17px; }
     section { padding: 64px 0; }
-    .after-hero { padding-top: 120px; }
-    .hero-shot { margin: 40px auto -70px; }
+    .stage { padding-bottom: 48px; }
+    .hero-shot { margin: 40px auto 0; }
     .device { border-radius: 24px; padding: 6px; }
-    .device img { border-radius: 19px; }
+    .device img, .device video { border-radius: 19px; }
     .feature .device { border-radius: 22px; padding: 6px; }
     .feature .device img { border-radius: 17px; }
     .tubes { gap: 6px; height: 90px; }
@@ -221,6 +222,15 @@
     .btn { transition: none; }
   }
 </style>
+<script>
+  // Respect reduced-motion: show the poster frame and let people start the video themselves.
+  document.addEventListener('DOMContentLoaded', function () {
+    var v = document.querySelector('.hero-shot video');
+    if (v && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      v.removeAttribute('autoplay'); v.pause(); v.controls = true;
+    }
+  });
+</script>
 <script defer src="https://analytics.bleext.com/tracker.js" data-project="pk_rtMFcagOh0yHNVzu2QNF3vmU"></script>
 </head>
 <body>
@@ -249,7 +259,11 @@
     </header>
 
     <div class="hero-shot device">
-      <img src="images/notegame.jpg" alt="Solfege game screen: a treble staff with colorful notes and seven colored answer tubes labeled C through B" width="1400" height="644">
+      <video autoplay muted loop playsinline preload="auto" poster="videos/hero-poster.jpg" width="1400" height="646"
+             aria-label="Solfege gameplay: notes appear on a treble staff and are named by tapping the matching colorful tube">
+        <source src="videos/hero.webm" type="video/webm">
+        <source src="videos/hero.mp4" type="video/mp4">
+      </video>
     </div>
   </div>
 </div>
