@@ -221,6 +221,7 @@
     .btn { transition: none; }
   }
 </style>
+<script defer src="https://analytics.bleext.com/tracker.js" data-project="pk_rtMFcagOh0yHNVzu2QNF3vmU"></script>
 </head>
 <body>
 
@@ -233,7 +234,7 @@
         <img src="images/icon.png" alt="" width="44" height="44">
         <span class="wordmark" aria-hidden="true"><span>S</span><span>o</span><span>l</span><span>f</span><span>e</span><span>g</span><span>e</span></span>
       </a>
-      <a class="btn small" href="https://apps.apple.com/app/solfege">
+      <a class="btn small" href="https://apps.apple.com/app/solfege" data-track="nav">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.15-2.77.83-3.49.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.87 2.3 1.15-.05 1.59-.75 2.98-.75 1.39 0 1.78.75 3 .72 1.24-.02 2.03-1.12 2.78-2.23.88-1.28 1.24-2.52 1.26-2.58-.03-.01-2.41-.93-2.42-3.68zM14.1 5.85c.63-.77 1.06-1.84.95-2.9-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.05-.51 2.68-1.27z"/></svg>
         <span>Get the app</span>
       </a>
@@ -242,7 +243,7 @@
     <header class="hero">
       <h1>Can your child name <em>every note?</em></h1>
       <p class="lede">Solfege turns reading music into a game. Notes slide across the staff, kids tap the matching colorful tube, and every right answer lights up.</p>
-      <a class="btn" href="https://apps.apple.com/app/solfege">
+      <a class="btn" href="https://apps.apple.com/app/solfege" data-track="hero">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.15-2.77.83-3.49.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.87 2.3 1.15-.05 1.59-.75 2.98-.75 1.39 0 1.78.75 3 .72 1.24-.02 2.03-1.12 2.78-2.23.88-1.28 1.24-2.52 1.26-2.58-.03-.01-2.41-.93-2.42-3.68zM14.1 5.85c.63-.77 1.06-1.84.95-2.9-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.05-.51 2.68-1.27z"/></svg>
         Download on the App Store
       </a>
@@ -398,7 +399,7 @@
   <div class="wrap cta">
     <img class="icon" src="images/icon.png" alt="Solfege app icon" width="112" height="112" loading="lazy">
     <h2>Let's play!</h2>
-    <a class="btn" href="https://apps.apple.com/app/solfege">
+    <a class="btn" href="https://apps.apple.com/app/solfege" data-track="cta">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.15-2.77.83-3.49.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.87 2.3 1.15-.05 1.59-.75 2.98-.75 1.39 0 1.78.75 3 .72 1.24-.02 2.03-1.12 2.78-2.23.88-1.28 1.24-2.52 1.26-2.58-.03-.01-2.41-.93-2.42-3.68zM14.1 5.85c.63-.77 1.06-1.84.95-2.9-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.05-.51 2.68-1.27z"/></svg>
       Download on the App Store
     </a>
@@ -414,6 +415,16 @@
     </div>
   </footer>
 </div>
+
+<script>
+  // App Store button clicks, tagged by position. No personal data in properties.
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('a[data-track]');
+    if (link && window.tinyAnalytics) {
+      window.tinyAnalytics.track('app_store_click', { location: link.dataset.track });
+    }
+  });
+</script>
 
 </body>
 </html>
